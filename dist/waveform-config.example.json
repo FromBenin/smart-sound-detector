@@ -1,0 +1,9 @@
+{
+  "labels": ["Clap", "Whistle", "Background noise"],
+  "preprocessing": "waveform",
+  "sampleRate": 16000,
+  "inputShape": [1, 16000],
+  "outputActivation": "probabilities",
+  "scale": 1,
+  "offset": 0
+}
