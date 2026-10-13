@@ -1,0 +1,13 @@
+{
+  "name": "smart-sound-detector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local browser audio recognition studio",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node tests/create-fixtures.cjs && node tests/check.cjs && node tests/history-check.cjs && node tests/library-check.cjs && node tests/library-storage-check.cjs && node tests/backup-boundary-check.cjs && node tests/static-check.cjs"
+  }
+}

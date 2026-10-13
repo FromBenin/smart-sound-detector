@@ -1,0 +1,7 @@
+.openai/
+node_modules/
+tests/fixtures/
+tests/*.zip
+*.log
+.env
+.env.*
