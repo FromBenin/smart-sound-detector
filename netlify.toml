@@ -1,0 +1,4 @@
+# The app is plain static HTML/CSS/JS in dist/ — no build step is needed.
+[build]
+  publish = "dist"
+  command = ""
