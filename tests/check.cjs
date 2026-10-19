@@ -10,7 +10,7 @@ run("state.mode='match';newRound()");now=15000;run('processScores([.99,.01])');a
  await run('stop()');assert.equal(run('state.running'),false);run('processScores([.99,.01])');assert.equal(run('history.length'),1);
  run("state.running=true;state.demo=true;state.mode='match';state.matches=0;state.labels=['Clap','Background noise'];newRound()");now=16000;run('processScores([.99,.01])');now=20000;run('processScores([.99,.01])');assert.equal(run('state.matches'),0,'A stale prediction gap must restart the hold');now=20700;run('processScores([.99,.01])');assert.equal(run('state.matches'),1);
  run('newRound()');now=21000;run('processScores([.99,.01])');now=21700;run('processScores([.99,.01])');assert.equal(run('state.matches'),1,'Single playable class must release before scoring again');run('processScores([.01,.99])');now=22000;run('processScores([.99,.01])');now=22700;run('processScores([.99,.01])');assert.equal(run('state.matches'),2);
- run("mode('detect')");assert.match(el('instruction').textContent,/trained on/);assert.equal(el('roundTime').disabled,true);
+ run("mode('detect')");assert.match(el('instruction').textContent,/microphone is off/);assert.equal(el('roundTime').disabled,true);
  vm.runInContext(fs.readFileSync('dist/models.js','utf8'),c);
  assert.equal(run("AudioModels.safeUrl('https://models.example.org/audio/model.json').hostname"),'models.example.org');assert.equal(run("AudioModels.safeUrl('http://localhost:8080/model.json').protocol"),'http:');assert.throws(()=>run("AudioModels.safeUrl('http://example.com/model.json')"),/HTTPS/);
  assert.throws(()=>run("AudioModels.configuration({labels:['A','A']},'tfjs')"),/unique/);assert.throws(()=>run("AudioModels.configuration({labels:['A'],preprocessing:'mel'},'tfjs')"),/custom audio adapter/);
