@@ -1,0 +1,5 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');const c={URL,AbortController,DOMException,console};vm.createContext(c);vm.runInContext(fs.readFileSync('dist/models.js','utf8'),c);
+const model=JSON.parse(fs.readFileSync('tests/fixtures/model.json','utf8'));model.weightsManifest[0].paths=['weights/weights.bin'];
+function file(name,path,data){const f=new File([data],name);Object.defineProperty(f,'webkitRelativePath',{value:path});return f;}
+c.files=[file('model.json','export/model.json',JSON.stringify(model)),file('metadata.json','export/metadata.json',fs.readFileSync('tests/fixtures/metadata.json')),file('weights.bin','export/weights/weights.bin',fs.readFileSync('tests/fixtures/weights.bin')),file('weights.bin','export/other/weights.bin','wrong')];
+(async()=>{const p=await vm.runInContext("AudioModels.readPackage({files,settings:'',signal:new AbortController().signal})",c);assert(Buffer.from(p.artifacts.weightData).equals(fs.readFileSync('tests/fixtures/weights.bin')));console.log('PASS: nested folder weights resolve correctly even with duplicate basenames');})().catch(e=>{console.error(e);process.exitCode=1;});
