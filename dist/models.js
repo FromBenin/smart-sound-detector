@@ -71,7 +71,9 @@ const AudioModels = (() => {
     async function read(path, json=false, optional=false) {
       if (signal.aborted) throw new DOMException('Aborted','AbortError');
       if (local) {
-        const exact = local.find(f=>(f.webkitRelativePath || f.name) === path);
+        const folder = entry.webkitRelativePath?.slice(0, -entry.name.length) || '';
+        const relative = new URL(path, 'https://model.local/' + folder).pathname.slice(1);
+        const exact = local.find(f=>(f.webkitRelativePath || f.name) === decodeURIComponent(relative));
         const matches = local.filter(f=>f.name === path.split('/').pop());
         const f = exact ?? (matches.length === 1 ? matches[0] : null);
         if (!f) { if(optional) return {}; throw new Error('Missing model file: '+path); }
