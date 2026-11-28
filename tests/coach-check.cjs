@@ -1,0 +1,18 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const elements={};const el=id=>elements[id]??={value:'',hidden:false,textContent:''};el('setupKind').value='tm';
+let saved=null,fail=false;
+const context={document:{getElementById:el,createElement:()=>({click(){}})},localStorage:{getItem:()=>saved,setItem:(key,value)=>{if(fail)throw Error('Full');saved=value;}},URL,Blob,setTimeout};
+vm.runInNewContext(fs.readFileSync('dist/coach.js','utf8'),context);
+const coach=context.SoundCoach;
+const offer=(id,name='Clap')=>coach.offer({id,name,time:1,confidence:.9,mode:'detect'},['Clap','Noise'],{format:'tfjs',config:{preprocessing:'waveform'}});
+coach.sync(true,false);offer('demo');assert(el('feedbackControls').hidden);assert.equal(saved,null);
+coach.sync(false,true);offer('first');offer('second','Noise');assert.match(el('feedbackPrompt').textContent,/Clap/);
+el('feedbackNo').onclick();assert.equal(saved,null);assert.match(el('feedbackStatus').textContent,/Enter/);
+el('feedbackActual').value='Silence';fail=true;el('feedbackNo').onclick();assert.match(el('feedbackStatus').textContent,/could not be saved/);assert.match(el('feedbackPrompt').textContent,/Clap/);
+fail=false;el('feedbackNo').onclick();let rows=JSON.parse(saved);assert.equal(rows[0].id,'first');assert.equal(rows[0].actual,'Silence');assert.equal(rows[0].correct,false);assert.match(el('feedbackPrompt').textContent,/Noise/);
+el('feedbackYes').onclick();rows=JSON.parse(saved);assert.equal(rows.length,2);assert.equal(rows[0].actual,'Noise');assert(el('feedbackControls').hidden);
+coach.sync(false,false);offer('disconnected');assert(el('feedbackControls').hidden);
+assert.match(coach.advice('Missing model file: part.bin'),/weight shards/);assert.match(coach.advice('Microphone permission denied'),/site settings/);assert.match(coach.advice('CORS fetch failed'),/locally/);
+coach.explain('Invalid labels');assert(!el('setupFix').hidden);coach.explain('');assert(el('setupFix').hidden);
+coach.sync(false,true);offer('damaged');saved='{}';el('feedbackYes').onclick();assert.match(el('feedbackStatus').textContent,/could not be saved/);assert.equal(saved,'{}');
+console.log('PASS: demo exclusion, frozen review identity, corrections, local persistence, storage failures, disconnected state and setup advice');

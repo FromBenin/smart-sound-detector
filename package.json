@@ -8,8 +8,6 @@
   },
   "scripts": {
     "start": "node server.cjs",
-    "test": "node tests/create-fixtures.cjs && node tests/check.cjs && node tests/history-check.cjs && node tests/library-check.cjs && node tests/library-storage-check.cjs && node tests/backup-boundary-check.cjs && node tests/static-check.cjs && node tests/model-drop-check.cjs && node tests/folder-package-check.cjs"
+    "test": "node tests/create-fixtures.cjs && node tests/check.cjs && node tests/history-check.cjs && node tests/library-check.cjs && node tests/library-storage-check.cjs && node tests/backup-boundary-check.cjs && node tests/static-check.cjs && node tests/model-drop-check.cjs && node tests/folder-package-check.cjs && node tests/coach-check.cjs && node tests/help-check.cjs"
   }
 }
-
-

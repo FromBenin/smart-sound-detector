@@ -14,6 +14,12 @@ Use **Try a demo**, then **Start listening** to explore simulated recognition. D
 
 Open **Session history** in the sidebar, or use the mobile page navigation. `history.html` is a separate page with saved-result totals, unique sounds, average confidence, all-time personal best, seven-day activity, sound frequency and a results table. Search, mode and period filters apply to dashboard totals and CSV exports. Clearing history has an Undo action while the page stays open; personal best is preserved. The dashboard reads up to 200 recent results saved by the studio and never generates demo history. It loads without the audio inference libraries.
 
+## Help and recognition feedback
+
+Open **Help** from any page for step-by-step guidance on importing a model and troubleshooting microphone access. The guide also offers an optional example model ZIP trained on generated sounds. Compatible models can recognize different sounds according to their own labels.
+
+After a real detection, **Help improve recognition** lets you confirm or correct the result and download your reviews as JSON. Reviews stay in this browser until you export them. The app saves no audio with the reviews and does not use them to retrain the model.
+
 ## Model Library and backups
 
 Model Library has its own page, `library.html`, accessible from desktop and mobile navigation. **Use model** opens the sound studio and loads the selected model. Connected models appear in the Library automatically. The app retains up to 20 recent entries, with temporary file caching for navigation; larger older caches may be removed. **Save on this device** keeps the actual files and configuration out of recent-model cleanup. Saved models can be reopened without their original URL. If an unsaved cache is unavailable, reimport its files or reconnect its hosted URL.

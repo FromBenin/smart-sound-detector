@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local help chatbot for Smart Sound Detector.">
+  <title>Sound Studio Help</title>
+  <link rel="stylesheet" href="../style.css"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <style>
+body[data-page=help]{--help-link:#c4ef87;--help-focus:#c4ef87}body.light[data-page=help]{--help-link:#385a23;--help-focus:#385a23}
+body[data-page=help] .nav{text-decoration:none}body[data-page=help] .mobile-pages{display:none;flex-wrap:wrap}
+.help-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}.help-heading p{color:var(--muted);line-height:1.6}.help-heading a{color:var(--help-link);text-underline-offset:4px}
+.help-content{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);gap:24px;padding-bottom:32px}.help-content>*{min-width:0}.help-content button,.help-content textarea{font:inherit}
+.help-content :focus-visible,body[data-page=help] a:focus-visible,body[data-page=help] .icon-btn:focus-visible{outline:2px solid var(--help-focus);outline-offset:3px}
+.help-content .topics{display:grid;gap:8px}.help-content .topics h2{color:var(--muted);margin-bottom:6px}.help-content .topic{display:flex;justify-content:space-between;gap:8px;text-align:left;padding:13px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:12px;line-height:1.5;min-height:44px}.help-content .topic span{color:var(--help-link)}
+.help-content .chat{display:flex;flex-direction:column;min-width:0;height:clamp(480px,72dvh,740px);border:1px solid var(--border);border-radius:16px;background:var(--card);overflow:hidden}.help-content .chat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--border)}
+.help-content .clear{color:var(--muted);border:1px solid var(--border);border-radius:8px;background:transparent;padding:10px;font-size:12px;min-height:44px}.help-content .clear:disabled{opacity:.65}
+.help-content #messages{overflow-y:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:17px;padding:20px;scrollbar-color:var(--muted) var(--card)}
+.help-content .entry{align-self:flex-start;max-width:94%;min-width:0;flex-shrink:0}.help-content .entry.user{align-self:flex-end}.help-content .speaker{display:block;margin:0 3px 6px;color:var(--muted);font-size:11px}.help-content .user .speaker{text-align:right}
+.help-content .bubble{margin:0;padding:12px 14px;border-radius:3px 12px 12px;background:var(--soft);color:var(--text);line-height:1.65;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}.help-content .bubble a{color:var(--help-link);text-underline-offset:3px}.help-content .user .bubble{border-radius:12px 3px 12px 12px;color:var(--accent-ink);background:var(--accent)}
+.help-content .choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.help-content .choice{border:1px solid var(--border);border-radius:9px;padding:10px;background:var(--inset);color:var(--help-link);font-size:12px;line-height:1.4;text-align:left;min-height:44px}.help-content .choice:disabled{opacity:.7;color:var(--muted)}
+.help-content form{display:flex;gap:9px;align-items:flex-end;padding:15px 16px 10px;border-top:1px solid var(--border);margin:0}.help-content textarea{min-width:0;flex:1;min-height:46px;max-height:110px;resize:vertical;border:1px solid var(--border);border-radius:9px;padding:11px;background:var(--inset);color:var(--text);line-height:1.45;font-size:14px}.help-content textarea::placeholder{color:var(--muted)}.help-content .send{border:0;border-radius:9px;background:var(--accent);color:var(--accent-ink);padding:0 14px;height:46px;font-weight:700}.help-content .hint{margin:0 16px 15px;font-size:11px;line-height:1.5;color:var(--muted)}
+@media(max-width:1000px){.help-content{grid-template-columns:1fr}.help-content .topics{grid-template-columns:repeat(2,minmax(0,1fr))}.help-content .topics h2{grid-column:1/-1}}
+@media(max-width:800px){body[data-page=help] .mobile-pages{display:flex;gap:6px;padding:14px 25px 0}body[data-page=help] .mobile-pages a{padding:8px 12px;border:1px solid var(--border);border-radius:7px;text-decoration:none;font-size:11px;color:var(--muted)}body[data-page=help] .mobile-pages a[aria-current=page]{background:var(--soft);color:var(--text)}}
+@media(max-width:600px){body[data-page=help] .mobile-pages{padding:14px 16px 0}.help-content .chat{height:max(440px,65dvh)}.help-content #messages{padding:14px}.help-content .topic{padding:10px}.help-content{gap:20px}.help-content form{padding-inline:12px}.help-heading{gap:8px}}
+</style>
+</head>
+<body data-page="help"><div class="shell"><aside><a class="brand" href="../index.html"><span class="logo">▂▆█▆▂</span><span>smart sound<span class="brand-sub">DETECTOR</span></span></a><div class="nav-caption">YOUR WORKSPACE</div><a class="nav" id="studioNav" href="../index.html">◉ <span>Sound studio</span></a><a class="nav" id="historyNav" href="../history.html">◷ <span>Session history</span></a><a class="nav" href="../library.html">▣ <span>Model Library</span></a><a class="nav active" href="./index.html" aria-current="page">? <span>Help</span></a><div class="side-bottom"><div class="privacy-icon">⌁</div><strong>Your sound. Your space.</strong><p>Audio is analyzed in your browser. We don’t record or upload your microphone audio.</p><span class="local-tag">● &nbsp; LOCAL AUDIO PROCESSING</span></div><a class="creator" href="https://www.linkedin.com/in/noecodes/" target="_blank" rel="noopener noreferrer" aria-label="Nosa on LinkedIn (opens in a new tab)">Made by Nosa <span aria-hidden="true">↗</span></a></aside><div class="workspace"><header><span class="breadcrumb">Workspace <span>/</span> <b>Help</b></span><div class="header-actions"><span class="status">Local help guide</span><button id="theme" class="icon-btn" aria-label="Switch to light theme">☀</button></div></header><nav class="mobile-pages" aria-label="Pages"><a href="../index.html">Sound studio</a><a href="../history.html">Session history</a><a href="../library.html">Models</a><a href="./index.html" aria-current="page">Help</a></nav><main><div class="help-heading"><div><h1 id="title">Sound Studio Help<span>.</span></h1><p>Help for your model, your sounds, and your microphone.</p></div><a href="../index.html">← Back to Sound Studio</a></div><div class="help-content">
+    <section aria-labelledby="topics-title">
+      <nav class="topics" aria-labelledby="topics-title">
+        <h2 id="topics-title">Try a question</h2>
+        <button class="topic" type="button" data-topic="start">How do I get started?<span aria-hidden="true">↗</span></button>
+        <button class="topic" type="button" data-topic="import">How do I import my ZIP?<span aria-hidden="true">↗</span></button>
+        <button class="topic" type="button" data-topic="mic">Why won’t my mic work?<span aria-hidden="true">↗</span></button>
+        <button class="topic" type="button" data-topic="train">How do I train a model?<span aria-hidden="true">↗</span></button>
+      </nav>
+    </section>
+    <section class="chat" aria-labelledby="chat-title">
+      <div class="chat-head"><h2 id="chat-title">Help chat</h2><button class="clear" id="clear" type="button" disabled>Clear chat</button></div>
+      <div id="messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation" tabindex="0"></div>
+      <form id="composer">
+        <label for="question" class="sr-only">Your question</label>
+        <textarea id="question" placeholder="Ask about Smart Sound Detector…" rows="1" maxlength="500" aria-describedby="chat-hint" required></textarea>
+        <button class="send" type="submit">Send</button>
+      </form>
+      <p class="hint" id="chat-hint">Answers come from a built-in help guide. Messages stay in this tab.</p>
+    </section>
+  </div></main></div></div>
+  <script>
+    'use strict';
+
+    let helpTheme = 'dark';
+    function readTheme() { try { return JSON.parse(localStorage.getItem('ssd_v2_theme')) === 'light' ? 'light' : 'dark'; } catch { return 'dark'; } }
+    function applyTheme(value) { helpTheme = value; document.body.classList.toggle('light', value === 'light'); const toggle = document.querySelector('#theme'); toggle.textContent = value === 'light' ? '☾' : '☀'; toggle.setAttribute('aria-label', 'Switch to ' + (value === 'light' ? 'dark' : 'light') + ' theme'); }
+    applyTheme(readTheme());
+    document.querySelector('#theme').addEventListener('click', () => { applyTheme(helpTheme === 'light' ? 'dark' : 'light'); try { localStorage.setItem('ssd_v2_theme', JSON.stringify(helpTheme)); } catch {} });
+    window.addEventListener('storage', event => { if (event.key === 'ssd_v2_theme' || event.key === null) applyTheme(readTheme()); });
+    window.addEventListener('pageshow', event => { if (event.persisted) applyTheme(readTheme()); });
+
+
+    const guide = [
+      {
+        id: 'zipLocation',
+        match: /\bwhere\b.{0,25}\b(?:my|the) zip\b|\b(?:find|locate) my zip\b/,
+        answer: 'I cannot see files on your device. Check your browser’s Downloads list or the folder where you exported your model. If your model is saved in Model Library, use Download backup there. Then import that backup ZIP by itself through Local files.'
+      },
+      {
+        id: 'prototypeZip',
+        match: /\b(?:download|find|get|where)\b.{0,40}\b(?:prototype|example|starter)\b|\b(?:prototype|example|starter)\b.{0,40}\b(?:download|zip)\b/,
+        answer: "This optional example model is ready to import. Choose Use my own model → Local files, select its ZIP by itself, then Connect model."
+      },
+      {
+        id: 'runtime',
+        match: /\b(?:wasm|onnx runtime did not load|tensorflow audio libraries did not load|tensorflow js did not load)\b/,
+        answer: 'The detector loads its model runtime from a CDN, even for a local model file. Check your connection and reload the detector. If the message mentions WASM or a missing runtime again, try a current browser and check whether the runtime download was blocked.'
+      },
+      {
+        id: 'hosted',
+        match: /\b(?:cors|hosted(?: url| model)|model (?:url|link))\b/,
+        answer: 'Choose Hosted URL and paste the model URL. Use HTTPS for hosted models. The host must allow the detector to fetch the model, metadata, and any weight files across origins. Local files is another option if you have those files on your device.'
+      },
+      {
+        id: 'connectError',
+        match: /\b(?:compatib\w*|bad zip|damaged|unsupported|(?:connect|import|load)\w* (?:error|fail\w*)|(?:can t|cannot|could not|won t|failed to) (?:connect|import|load)|(?:zip|model|import).{0,30}(?:won t|error|fails?))\b/
+      },
+      {
+        id: 'permission',
+        match: /\b(?:permission|blocked|denied|notallowederror)\b/
+      },
+      {
+        id: 'node',
+        match: /\b(?:node(?:js)?|npm|powershell|terminal|command)\b/,
+        answer: "Training commands depend on your chosen tool. Sound Model Lab is the separate training tool associated with this optional example, not a requirement for other models. In that lab folder, node predict.mjs prototype --demo runs its standalone demo. Import a compatible model into Smart Sound Detector for live recognition."
+      },
+      {
+        id: 'results',
+        match: /\b(?:accuracy|confidence|false positive|wrong sound|wrong class|misclassif\w*|not recogniz\w*|not detect\w*|nothing detected)\b|\b(?:doesn t|won t|cannot|can t)\b.{0,30}\b(?:detect|recogniz\w*|hear)\b|\b(?:just|only|always)\b.{0,20}background/,
+        answer: "Watch Sound confidence while repeating a recognizable sound your model was trained on. Background/noise/silence/unknown labels are excluded from detections and practice targets even when their bars move. Recognition needs consecutive confident predictions for at least 600 ms, so brief sounds can pass too quickly. Check your microphone, background conditions, threshold and model input settings as well as training quality."
+      },
+      {
+        id: 'export',
+        match: /\b(?:download (?:a |the |my )?backup|save.{0,24}(?:model|device)|back\s?up|library|reopen|restore)\b/,
+        answer: 'Open Model Library and choose Save on this device to keep a connected model in this browser. Choose Download backup for a portable ZIP. You can restore the ZIP through Use my own model → Local files.'
+      },
+      {
+        id: 'train',
+        match: /\b(?:train\w*|retrain\w*|dataset|recordings?|build my own model|make my own model)\b/,
+        answer: "Choose the sounds you want your model to recognize. Collect varied labeled examples from different microphones and environments, including background or unrelated sounds. Keep separate recordings for training, validation and testing. Use your training tool’s audio requirements, then export a compatible TensorFlow.js or single-file ONNX classifier. Check Model settings & compatibility for supported inputs; the app is not limited to a fixed set of sounds."
+      },
+      {
+        id: 'privacy',
+        match: /\b(?:privacy|private|upload.{0,14}(?:audio|voice|recording)|record.{0,14}(?:audio|voice)|store.{0,14}(?:audio|voice))\b/,
+        answer: 'Smart Sound Detector processes microphone audio in the browser. The Model Library stores model files and settings. This help chat keeps messages in the current tab, and clearing or reloading the page removes them.'
+      },
+      {
+        id: 'mic',
+        match: /\b(?:mic(?:rophone)?|audio input|input device|start listening)\b/
+      },
+      {
+        id: 'import',
+        match: /\b(?:zip|import|onnx|tensorflow|teachable machine|metadata|weights|connect|model files|local files|upload|extract|unzip)\b/
+      },
+      {
+        id: 'modes',
+        match: /\b(?:match sound|detect sound|game|modes?|scores?|rounds?)\b/,
+        answer: "Detect Sound identifies recognizable labels from your model. Match Sound asks you to make one of those sounds before time runs out. Background/noise/silence/unknown labels are excluded from detections and practice targets."
+      },
+      {
+        id: 'history',
+        match: /\b(?:history|personal best|csv|previous detections)\b/,
+        answer: 'Open Session history to see your saved detections. Use the filters to choose which results appear, then export the filtered results to CSV. Demo sessions skip history and personal bests.'
+      },
+      {
+        id: 'start',
+        match: /\b(?:start|begin|demo|setup|set up|first|what can you do)\b/,
+        answer: 'Choose Try a demo and click Start listening to see simulated detection with the microphone off. For live recognition, choose Use my own model, connect your model, and then click Start listening.'
+      },
+      {
+        id: 'model',
+        match: /\b(?:model|ai|prototype|labels?)\b/,
+        answer: "Your connected model defines its sound labels and expected audio input. Smart Sound Detector is a general sound detector for compatible classifiers, not a fixed five-sound app. Background/noise/silence/unknown labels are excluded from detections and practice targets. Check Model settings & compatibility and the model author’s export instructions."
+      }
+    ];
+
+    const replies = new Map(guide.map(({ id, answer }) => [id, answer]));
+    const worked = ['That worked', 'done', /^(?:yes|it works|fixed|that worked|it worked|solved)$/];
+    const stuck = ['Still stuck', 'micError', /^(?:(?:still )?not working|no|it didn t work|it failed|still stuck)$/];
+    const micOutcomes = [worked, stuck];
+    const micGuide = ['Troubleshoot the mic', 'mic', /^(?:mic help|troubleshoot(?: the)? mic(?:rophone)?)$/];
+    const importGuide = ['Walk me through import', 'import', /^(?:import help|show me how|walk me through(?: the)? import)$/];
+    const connected = ['It connected', 'connected', /^(?:(?:the model|it) (?:connected|loaded)(?: successfully)?|connected|what (?:do i do |now )?after (?:that|connecting|it connects))$/];
+    const importError = ['I got an error', 'importError', /^(?:(?:i got|it showed) an error|error|it (?:failed|didn t work|won t load|won t connect)|(?:still )?not working)$/];
+    const steps = {
+      mic: {
+        text: 'What happened when you tried to listen in Smart Sound Detector?',
+        choices: [
+          ['No permission prompt', 'noPrompt', /\b(?:never saw|didn t (?:get|see)|no) (?:a |the )?(?:permission )?prompt\b/],
+          ['I clicked Block', 'blocked', /\b(?:i (?:clicked|chose|selected|pressed) (?:block|deny)|(?:mic(?:rophone)? )?permission (?:was )?denied)\b|^blocked$/],
+          ['Mic is on, but nothing is detected', 'noDetection', /^(?:(?:the )?mic(?:rophone)? is on(?: but .+)?|nothing (?:is detected|happens|shows up)|it hears nothing)$/]
+        ]
+      },
+      noPrompt: {
+        text: 'In the detector, connect a model and click Start listening. Try a demo uses simulated sounds. If you’re running the detector locally, open it through localhost. If the prompt still doesn’t appear, check the site’s microphone setting beside the address bar. Did listening start?',
+        choices: [...micOutcomes, importGuide]
+      },
+      blocked: {
+        text: 'In the detector tab, open the site controls beside the address bar and set Microphone to Allow. Reload the detector, reconnect your model, and click Start listening. Did listening start?',
+        choices: micOutcomes
+      },
+      noDetection: {
+        text: "Watch Sound confidence and repeat a recognizable sound your model was trained on. Background/noise/silence/unknown labels are excluded from detections and practice targets, so their bars may move without a detection. Recognition requires consecutive confident predictions for at least 600 ms. If no bars change, check that the intended microphone is selected and unmuted. Did recognition start?",
+        choices: micOutcomes
+      },
+      micError: {
+        text: 'Paste the exact error shown in the detector. If there’s no error, tell me whether the confidence bars move when you make a sound.',
+        errorFor: 'mic'
+      },
+      import: {
+        text: "Choose Use my own model → Local files. Import a compatible model backup ZIP by itself, or drop its folder/files. TensorFlow.js needs model.json and every referenced weight file; ONNX needs a supported single-file .onnx model. Include matching metadata when supplied, or enter complete explicit settings under Model settings & compatibility. Keep valid settings overrides for loose files; ZIP backups use embedded settings.",
+        choices: [['I selected my file', 'connect', /^(?:(?:i )?(?:selected|chose|picked) (?:my |the )?(?:files?|zip)|next|ready)$/], connected, importError]
+      },
+      connect: {
+        text: 'Click Connect model. Wait for the model details to appear. Did it connect?',
+        choices: [connected, importError],
+        yesNo: ['connected', 'importError']
+      },
+      connected: {
+        text: 'Click Start listening, allow microphone access if prompted, and try a recognizable sound listed under Sound confidence. Background/noise/silence/unknown labels are excluded from detections and practice targets even when their bars move.',
+        choices: [micGuide]
+      },
+      importError: {
+        text: 'Paste the exact error shown after you click Connect model, or choose the closest match.',
+        errorFor: 'import',
+        choices: [
+          ['Runtime didn’t load', 'runtimeError'],
+          ['ZIP or file error', 'fileError'],
+          ['Model settings error', 'settingsError']
+        ]
+      },
+      runtimeError: {
+        text: replies.get('runtime'),
+        choices: [connected, importError]
+      },
+      fileError: {
+        text: "For a compatible backup ZIP, select the original archive by itself. If it is damaged, obtain a fresh copy from its source or export another backup from Model Library. For loose TensorFlow.js files include model.json and every referenced weight file, preserving folders. For ONNX use a supported single-file export with matching metadata or complete explicit settings.",
+        choices: [connected, importError]
+      },
+      settingsError: {
+        text: "Compare labels in training order, input shape, sample rate and preprocessing with your chosen model’s documentation. Include matching metadata or complete explicit settings for loose files. Correct stale overrides without discarding valid settings. Compatible ZIP backups use their embedded settings. Unsupported input contracts need a compatible export or adapter.",
+        choices: [connected, importError]
+      },
+      done: { text: 'Glad it’s working. You can keep testing sounds in Detect Sound or try a round in Match Sound.' }
+    };
+
+    const greeting = 'Hi! Ask me about getting started, importing your model ZIP, using your microphone, or training a model.';
+    const messages = document.querySelector('#messages');
+    const form = document.querySelector('#composer');
+    const question = document.querySelector('#question');
+    const clear = document.querySelector('#clear');
+    let activeStep;
+    let activeChoices;
+
+    function normalize(message) {
+      return message.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+
+    function answerFor(normalized, suggestedTopic) {
+      if (suggestedTopic) return { topic: suggestedTopic, text: replies.get(suggestedTopic) };
+      if (/^(?:hi|hello|hey|good morning|good evening)$/.test(normalized)) return { text: greeting };
+      if (/^(?:thank you|thanks|ok|okay|got it|thank you so much)(?: for your help)?$/.test(normalized)) {
+        return { text: 'You’re welcome. Ask anytime if you get stuck on the next step.' };
+      }
+      if (/\bdemo\b/.test(normalized) && /\b(?:mic(?:rophone)?|model|start|listen\w*)\b/.test(normalized) && !/\b(?:node|npm|powershell|terminal|command)\b/.test(normalized)) {
+        return { topic: 'start', text: replies.get('start') };
+      }
+      if (/\b(?:export|download).{0,20}(?:csv|history)\b/.test(normalized)) {
+        return { topic: 'history', text: replies.get('history') };
+      }
+      if (/\b(?:what|which)\b.{0,40}\b(?:sounds?|labels?)\b|\bmodel labels\b/.test(normalized)) return { topic: 'model', text: replies.get('model') };
+      const topic = guide.find(({ match }) => match.test(normalized));
+      return {
+        topic: topic?.id,
+        text: topic?.answer ?? 'I can help with Smart Sound Detector. Tell me what you’re trying to do or paste the error you see. For example, “My microphone is blocked” or “How do I import my ZIP?”'
+      };
+    }
+
+    function addMessage(text, { isUser = false, download = false } = {}) {
+      const entry = document.createElement('div');
+      const speaker = document.createElement('span');
+      const bubble = document.createElement('p');
+      entry.className = isUser ? 'entry user' : 'entry';
+      speaker.className = 'speaker';
+      speaker.textContent = isUser ? 'You' : 'Studio guide';
+      bubble.className = 'bubble';
+      bubble.textContent = text;
+      if (download) {
+        const link = document.createElement('a');
+        link.href = './sound-model-prototype.zip';
+        link.download = 'sound-model-prototype.zip';
+        link.textContent = 'Download the example model ZIP';
+        bubble.append('\n\nOptional example model — labels: Background Noise, Clap, Snaps, Talk and Whistle. It was trained on generated sounds; results on real recordings may differ. Other compatible models can recognize different sounds.\n');
+        bubble.append('\n', link);
+      }
+      entry.append(speaker, bubble);
+      messages.append(entry);
+      return entry;
+    }
+
+    function showReply(step, focusChoices) {
+      activeChoices?.querySelectorAll('button').forEach(button => { button.disabled = true; });
+      activeChoices = undefined;
+      activeStep = step.choices || step.errorFor ? step : undefined;
+      const entry = addMessage(step.text, { download: step.download });
+      if (step.choices) {
+        activeChoices = document.createElement('div');
+        activeChoices.className = 'choices';
+        activeChoices.setAttribute('role', 'group');
+        activeChoices.setAttribute('aria-label', 'Reply choices');
+        for (const [label, next] of step.choices) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'choice';
+          button.textContent = label;
+          button.addEventListener('click', () => {
+            addMessage(label, { isUser: true });
+            showReply(steps[next], true);
+          });
+          activeChoices.append(button);
+        }
+        entry.append(activeChoices);
+      }
+      if (focusChoices && step.errorFor) question.focus({ preventScroll: true });
+      else if (focusChoices && activeChoices) activeChoices.firstElementChild.focus({ preventScroll: true });
+      else if (focusChoices) {
+        entry.tabIndex = -1;
+        entry.focus({ preventScroll: true });
+      }
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function errorReply(normalized, topic) {
+      if (activeStep.errorFor === 'import') {
+        if (topic === 'runtime' || /\b(?:webassembly|runtime did not load|failed to initialize|no available backend)\b/.test(normalized)) return steps.runtimeError;
+        if (topic === 'hosted') return { text: replies.get(topic), choices: [connected, importError] };
+        if (/\b(?:zip|archive|backup|missing model file|select (?:one )?model|weight manifest|weight files?|weight shards?)\b/.test(normalized)) return steps.fileError;
+        if (/\b(?:settings|metadata|sample ?rate|input ?shape|labels?|output ?activation|compatib\w*|tensor names?)\b/.test(normalized)) return steps.settingsError;
+        return { ...steps.importError, text: 'I couldn’t match that message. Is it about a missing runtime, a ZIP or file, or the model settings?' };
+      }
+      if (topic === 'permission' || /\b(?:permission denied|notallowederror)\b/.test(normalized)) return steps.blocked;
+      if (/\b(?:https|localhost)\b/.test(normalized)) return steps.noPrompt;
+      if (/\b(?:notfounderror|device not found|requested device not found|no (?:input device|mic(?:rophone)?))\b/.test(normalized)) {
+        return { text: 'Check that your microphone is connected and appears in your system’s sound input settings. Select it, then return to the detector and click Start listening.', choices: micOutcomes };
+      }
+      if (/\b(?:bars|scores)\b/.test(normalized)) {
+        const barsMove = /\b(?:move|moves|moving|change|changes|respond)\b/.test(normalized) && !/\b(?:no|not|don t|doesn t|never|aren t)\b/.test(normalized);
+        return barsMove ? { text: replies.get('results'), choices: micOutcomes } : steps.noDetection;
+      }
+      if (/\b(?:sample ?rate|audio inference|invalid class scores)\b/.test(normalized)) {
+        return { text: 'The detector reached the audio or model check. Check your chosen model’s sample rate, input shape and output labels against its documentation. For a compatible backup ZIP, reconnect it to use embedded settings. For loose files, use matching metadata or complete valid settings.', choices: [...micOutcomes, importGuide] };
+      }
+      return { ...steps.micError, text: 'I couldn’t match that message. Tell me if the Sound confidence bars move, or paste the error as it appears in the detector.', choices: [micGuide] };
+    }
+
+    function replyFor(text, suggestedTopic) {
+      const normalized = normalize(text);
+      if (!suggestedTopic) {
+        const guideChoice = [micGuide, importGuide].find(([, , match]) => match.test(normalized));
+        if (guideChoice) return steps[guideChoice[1]];
+        const choice = activeStep?.choices?.find(([label, , match]) => normalize(label) === normalized || match?.test(normalized));
+        if (choice) return steps[choice[1]];
+        if (activeStep?.yesNo && /^(?:yes|no)$/.test(normalized)) {
+          return steps[activeStep.yesNo[normalized === 'yes' ? 0 : 1]];
+        }
+        if (activeStep && /^(?:stop|cancel|exit)(?: (?:the )?(?:guide|walkthrough|troubleshooting))?$/.test(normalized)) {
+          return { text: 'Walkthrough closed. Ask me another question whenever you’re ready.' };
+        }
+      }
+      if (!suggestedTopic && activeStep?.errorFor) {
+        const concrete = /\b(?:invalid (?:labels?|class scores)|missing model file|runtime did not load|permission denied|input shape mismatch|notallowederror|notfounderror|sample rate mismatch|failed to initialize)\b/.test(normalized);
+        const ambiguous = /^(?:model|zip|it is still broken|still broken)$/.test(normalized);
+        if (concrete || ambiguous) return errorReply(normalized, undefined);
+      }
+      const answer = answerFor(normalized, suggestedTopic);
+      if (!suggestedTopic && activeStep?.errorFor && !['train', 'history', 'privacy', 'start', 'node', 'prototypeZip', 'zipLocation', 'model', 'results', 'import'].includes(answer.topic)) {
+        return errorReply(normalized, answer.topic);
+      }
+      if (answer.topic === 'mic') {
+        const symptom = !suggestedTopic && steps.mic.choices.find(([, , match]) => match.test(normalized));
+        return symptom ? steps[symptom[1]] : steps.mic;
+      }
+      if (answer.topic === 'import') return steps.import;
+      if (answer.topic === 'permission') return steps.blocked;
+      if (answer.topic === 'connectError') return steps.importError;
+      if (answer.topic === 'runtime') return steps.runtimeError;
+      if (answer.topic === 'prototypeZip') return { ...answer, download: true, choices: [importGuide] };
+      return answer;
+    }
+
+    function send(text, topic) {
+      if (!text) return;
+      addMessage(text, { isUser: true });
+      showReply(replyFor(text, topic), Boolean(topic));
+      clear.disabled = false;
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const text = question.value.trim();
+      if (!text) return;
+      send(text);
+      question.value = '';
+      question.focus();
+    });
+    question.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        if (question.value.trim()) form.requestSubmit();
+      }
+    });
+    document.querySelectorAll('[data-topic]').forEach(button => {
+      button.addEventListener('click', () => {
+        send(button.firstChild.textContent.trim(), button.dataset.topic);
+        if (window.matchMedia('(max-width: 700px)').matches) {
+          document.querySelector('.chat').scrollIntoView({ block: 'nearest' });
+        }
+      });
+    });
+    clear.addEventListener('click', () => {
+      messages.replaceChildren();
+      activeStep = undefined;
+      activeChoices = undefined;
+      question.value = '';
+      addMessage(greeting);
+      clear.disabled = true;
+      question.focus();
+    });
+    addMessage(greeting);
+  </script>
+</body>
+</html>
