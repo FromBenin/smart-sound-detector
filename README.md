@@ -2,13 +2,17 @@
 
 A refreshed, browser-based general sound detector with Detect Sound, Match Sound, stable recognition, timed rounds, confidence meters, local history, CSV export, and light/dark themes. See `AUDIT-2026-10-13.md` for the latest audit, fixes and verification limits.
 
+**[Try the live demo](https://smartsounddetector.netlify.app/)**. Select **Try a demo**, then **Start listening** to see simulated recognition without a microphone or model.
+
+![Smart Sound Detector home page showing the demo and custom model options](docs/sound-studio.jpg)
+
 ## Run locally
 
 With Node.js 22 or later, run `npm start` and open http://127.0.0.1:8086/. Run `npm test` for the regression checks. No dependency installation is required.
 
 Alternatively, serve `dist/` through localhost; microphone access requires localhost or HTTPS. For example, with Python installed: `python -m http.server 8080 --directory dist`, then visit http://localhost:8080.
 
-Use **Try a demo**, then **Start listening** to explore simulated recognition. Demo sessions never request microphone access or write practice history or personal bests.
+Demo sessions never request microphone access or write practice history or personal bests.
 
 ## Session History dashboard
 
